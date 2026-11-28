@@ -1,0 +1,2 @@
+amaranth==0.5.10
+amaranth-boards @ git+https://github.com/amaranth-lang/amaranth-boards@v0.0.21
