@@ -1,2 +1,5 @@
 /build/
+/build_verilog/
+/build_verilator/
+compile_commands.json
 __pycache__/
