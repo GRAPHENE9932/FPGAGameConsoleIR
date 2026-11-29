@@ -1,3 +1,4 @@
+from amaranth import Elaboratable
 from modules.shift_register import ShiftRegister
 from amaranth.back import verilog
 import subprocess
@@ -11,24 +12,26 @@ GEN_COMPILE_COMMANDS = True
 VERILOG_DIR = "build_verilog"
 VERILATOR_DIR = "build_verilator"
 
-if __name__ == "__main__":
-    module = ShiftRegister(32)
-    code_v = verilog.convert(module, name="shift_register",
-                             ports=[module.bit_in, module.shift_en, module.value])
+def run_test(module: Elaboratable, ports: list, name: str) -> None:
+    code_v = verilog.convert(module, name=name, ports=ports)
     os.makedirs(VERILOG_DIR, exist_ok=True)
-    with open(f"{VERILOG_DIR}/shift_register.v", "w") as file:
+    with open(f"{VERILOG_DIR}/{name}.v", "w") as file:
         file.write(code_v)
 
-    subprocess.run([VERILATOR_EXE, "--cc", f"{VERILOG_DIR}/shift_register.v",
-                    "--exe", "testbenches/shift_register.cpp",
-                    "--top-module", "shift_register",
+    subprocess.run([VERILATOR_EXE, "--cc", f"{VERILOG_DIR}/{name}.v",
+                    "--exe", f"testbenches/{name}.cpp",
+                    "--top-module", name,
                     "--Mdir", VERILATOR_DIR,
                     "-CFLAGS", "-std=c++23"])
 
     if GEN_COMPILE_COMMANDS:
         subprocess.run([BEAR_EXE, "--",
-                        MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", "Vshift_register.mk"])
+                        MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", f"V{name}.mk"])
     else:
-        subprocess.run([MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", "Vshift_register.mk"])
+        subprocess.run([MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", f"V{name}.mk"])
 
-    subprocess.run([f"{VERILATOR_DIR}/Vshift_register"])
+    subprocess.run([f"{VERILATOR_DIR}/V{name}"])
+
+if __name__ == "__main__":
+    sr = ShiftRegister(32)
+    run_test(sr, [sr.bit_in, sr.shift_en, sr.value], "shift_register")
