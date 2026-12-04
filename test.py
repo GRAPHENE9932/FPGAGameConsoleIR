@@ -22,15 +22,17 @@ def run_test(module: Elaboratable, ports: list, name: str) -> None:
                     "--exe", f"testbenches/{name}.cpp",
                     "--top-module", name,
                     "--Mdir", VERILATOR_DIR,
-                    "-CFLAGS", "-std=c++23"])
+                    check=True)
 
     if GEN_COMPILE_COMMANDS:
         subprocess.run([BEAR_EXE, "--",
-                        MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", f"V{name}.mk"])
+                        MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", f"V{name}.mk"],
+                        check=True)
     else:
-        subprocess.run([MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", f"V{name}.mk"])
+        subprocess.run([MAKE_EXE, f"--directory={VERILATOR_DIR}", "-f", f"V{name}.mk"],
+                       check=True)
 
-    subprocess.run([f"{VERILATOR_DIR}/V{name}"])
+    subprocess.run([f"{VERILATOR_DIR}/V{name}"], check=True)
 
 if __name__ == "__main__":
     sr = ShiftRegister(32)
