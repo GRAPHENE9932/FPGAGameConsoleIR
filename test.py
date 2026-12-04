@@ -1,5 +1,6 @@
 from amaranth import Elaboratable
 from modules.shift_register import ShiftRegister
+from modules.infrared_rx import InfraredRX
 from amaranth.back import verilog
 import subprocess
 import os
@@ -39,3 +40,6 @@ def run_test(module: Elaboratable, ports: list, name: str) -> None:
 if __name__ == "__main__":
     sr = ShiftRegister(32)
     run_test(sr, [sr.bit_in, sr.shift_en, sr.value], "shift_register")
+
+    ir_rx = InfraredRX()
+    run_test(ir_rx, [ir_rx.ir_signal, ir_rx.cur_code, ir_rx.active, ir_rx.debug], "infrared_rx")
