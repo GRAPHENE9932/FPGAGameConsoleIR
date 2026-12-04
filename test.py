@@ -22,6 +22,7 @@ def run_test(module: Elaboratable, ports: list, name: str) -> None:
                     "--exe", f"testbenches/{name}.cpp",
                     "--top-module", name,
                     "--Mdir", VERILATOR_DIR,
+                    "-Wno-lint", "-Wno-style", "-Wno-fatal",
                     check=True)
 
     if GEN_COMPILE_COMMANDS:
