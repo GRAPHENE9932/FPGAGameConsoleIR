@@ -23,6 +23,7 @@ def run_test(module: Elaboratable, ports: list, name: str) -> None:
                     "--top-module", name,
                     "--Mdir", VERILATOR_DIR,
                     "-Wno-lint", "-Wno-style", "-Wno-fatal",
+                    "-CFLAGS", "-std=c++23"],
                     check=True)
 
     if GEN_COMPILE_COMMANDS:
