@@ -45,11 +45,8 @@ int main(int argc, char** argv) {
             load_bit(*sr, cur_bit);
         }
 
-        if (sr->value != cur_value) {
-            std::println("Expected: {:#034b}, got: {:#034b}", cur_value, sr->value);
-            failed = true;
-        }
+        assert_eq(sr->value, cur_value);
     }
 
-    return failed ? 1 : 0;
+    return 0;
 }
