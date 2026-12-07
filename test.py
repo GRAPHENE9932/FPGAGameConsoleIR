@@ -1,6 +1,7 @@
 from amaranth import Elaboratable
 from modules.shift_register import ShiftRegister
 from modules.infrared_rx import InfraredRX
+from modules.renderer import RendererWithMemory
 from amaranth.back import verilog
 import subprocess
 import os
@@ -24,7 +25,8 @@ def run_test(module: Elaboratable, ports: list, name: str) -> None:
                     "--top-module", name,
                     "--Mdir", VERILATOR_DIR,
                     "-Wno-lint", "-Wno-style", "-Wno-fatal",
-                    "-CFLAGS", "-std=c++23"],
+                    "-CFLAGS", "-std=c++23",
+                    "-LDFLAGS", "-lSDL3"],
                     check=True)
 
     if GEN_COMPILE_COMMANDS:
@@ -38,6 +40,9 @@ def run_test(module: Elaboratable, ports: list, name: str) -> None:
     subprocess.run([f"{VERILATOR_DIR}/V{name}"], check=True)
 
 if __name__ == "__main__":
+    rendmem = RendererWithMemory(320, 240)
+    run_test(rendmem, [rendmem.fb_rd_addr, rendmem.fb_rd_en, rendmem.fb_rd_data], "renderer_with_memory")
+
     sr = ShiftRegister(32)
     run_test(sr, [sr.bit_in, sr.shift_en, sr.value], "shift_register")
 
