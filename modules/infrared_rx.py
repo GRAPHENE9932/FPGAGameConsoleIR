@@ -26,7 +26,7 @@ class InfraredRX(Elaboratable):
 
         CLK_FREQ = 50000000 if platform is None else platform.default_clk_frequency
         MIN_HIGH_LEADER_CODE_DUR = int(0.008 * CLK_FREQ) # Must be 9 ms, take 8.
-        MIN_LOW_LEADER_CODE_DUR = int(0.00225 * CLK_FREQ) # Must be 2.25 ms, margin to 2.
+        MIN_LOW_LEADER_CODE_DUR = int(0.002 * CLK_FREQ) # Must be 2.25 ms, margin to 2.
         # Must be between 2.25 and 4.5 ms, take 3 ms.
         REPEAT_LOW_LEADER_CODE_BOUNDARY = int(0.003 * CLK_FREQ)
         MIN_DATA_IMPULSE_DUR = int(0.0004 * CLK_FREQ) # Must be 0.56 ms, take 0.40.
