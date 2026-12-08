@@ -66,12 +66,12 @@ class MainModule(Elaboratable):
             m.submodules[f"sseg_{i}"] = sseg = SSeg()
 
             m.d.comb += sseg.digit.eq(ir_rx.cur_code[i*4:(i+1)*4])
-            m.d.comb += dp.a.o.eq(sseg.a)
-            m.d.comb += dp.b.o.eq(sseg.b)
-            m.d.comb += dp.c.o.eq(sseg.c)
-            m.d.comb += dp.d.o.eq(sseg.d)
-            m.d.comb += dp.e.o.eq(sseg.e)
-            m.d.comb += dp.f.o.eq(sseg.f)
-            m.d.comb += dp.g.o.eq(sseg.g)
+            m.d.comb += dp.a.o.eq(sseg.a & ir_rx.active)
+            m.d.comb += dp.b.o.eq(sseg.b & ir_rx.active)
+            m.d.comb += dp.c.o.eq(sseg.c & ir_rx.active)
+            m.d.comb += dp.d.o.eq(sseg.d & ir_rx.active)
+            m.d.comb += dp.e.o.eq(sseg.e & ir_rx.active)
+            m.d.comb += dp.f.o.eq(sseg.f & ir_rx.active)
+            m.d.comb += dp.g.o.eq(sseg.g & ir_rx.active)
 
         return m
