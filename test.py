@@ -59,6 +59,11 @@ def run_tangent_lut_test(granularity_bits: int, ports: int):
 
 if __name__ == "__main__":
     run_tangent_lut_test(9, 2)
+    run_tangent_lut_test(10, 2)
+    run_tangent_lut_test(9, 3)
+    run_tangent_lut_test(10, 3)
+    run_tangent_lut_test(9, 4)
+    run_tangent_lut_test(10, 4)
 
     rendmem = RendererWithMemory(320, 240)
     run_test(rendmem, [rendmem.fb_rd_addr, rendmem.fb_rd_en, rendmem.fb_rd_data], "renderer_with_memory")
