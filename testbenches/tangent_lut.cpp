@@ -126,7 +126,7 @@ int main(int argc, char** argv) {
     auto lut = std::make_unique<Vtangent_lut>();
     bool failed { false };
 
-    std::println("TESTING tangent_lut.");
+    std::println("TESTING tangent_lut GRANULARITY_BITS={} PORTS={}.", GRANULARITY_BITS, PORTS);
 
     const std::vector<std::int64_t> tan_table { calculate_lut() };
 
